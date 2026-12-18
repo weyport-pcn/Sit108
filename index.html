@@ -47,6 +47,8 @@ p{max-width:34em;text-wrap:pretty}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px 56px;align-items:center;padding-top:36px;padding-bottom:88px}
 .intro p{font-size:1.4rem;line-height:1.4;margin-top:24px;max-width:23em}
 
+.share{margin-top:20px;min-height:48px;padding:8px 22px 10px;font-size:1.25rem;font-weight:600;border:2px solid var(--pine);border-radius:99px}
+.share:hover{background:var(--pine);color:var(--mist)}
 .intro .first{font-size:1.1875rem;line-height:1.45;margin-top:20px;padding-top:16px;border-top:2px solid var(--pine)}
 .mala{position:relative;max-width:600px;width:100%;justify-self:center}
 .mala svg{display:block;width:100%;height:auto;overflow:visible}
@@ -124,6 +126,7 @@ footer p{margin-top:18px;font-size:1.3rem}
  <div class="intro">
   <h1><span>One minute today.</span> <span>Two tomorrow.</span></h1>
   <p>Sit down and do nothing. Sit every day and your number goes up by one. Miss a day and it comes down by one. See how close you get to 108.</p>
+  <button class="share" id="share">Send this to a friend</button>
   <p class="first" id="first" hidden><strong>First time here?</strong> Turn your volume up so you can hear the bowl.<span id="home" hidden> Then tap Share and <strong>Add to Home Screen</strong>, and always sit from there. It keeps your number safer.</span></p>
  </div>
  <div class="mala">
@@ -201,7 +204,7 @@ function draw(){
  beads.forEach((b,i)=>{const k=i+1,next=!done&&k===t&&t>n;b.setAttribute('fill',k<=n?'#74351F':next?'#E3B04B':'#DCE7E1');b.setAttribute('stroke',k<=n?'#74351F':next?'#74351F':'#7C9A91')});
  m.setAttribute('aria-label','A string of 108 beads with '+n+' counted');
  $('num').textContent=t;
- $('begin').hidden=done;$('first').hidden=store.last>0||store.n>0;
+ $('begin').hidden=done;$('first').hidden=store.last>0||store.n>0;$('share').hidden=!$('first').hidden;
  if(done){$('top').textContent="You're on";$('unit').textContent=n===MAX?'All the way round.':'Done for today.';$('on').textContent=`Tomorrow, ${Math.min(MAX,n+1)} ${unit(Math.min(MAX,n+1))}.`}
  else{$('top').textContent='Today';$('unit').textContent=unit(t);$('on').textContent=n?`You're on ${n}`:'Your first bead'}
 }
@@ -276,6 +279,14 @@ addEventListener('resize',rule);
 [[-2.4,50.5,27],[-74,40.7,12],[-122,37.8,61],[-46.6,-23.5,8],[3.4,6.5,33],[36.8,-1.3,19],[77.2,28.6,108],[100.5,13.7,45],[139.7,35.7,72],[151.2,-33.9,5],[18.4,-33.9,54],[24.9,60.2,3]].forEach(([lo,la,n],i)=>{
  const x=(lo+170)*1000/350,y=(76-la)*1000/350+8,g=el('g',{},$('lights'));
  el('circle',{cx:x,cy:y,r:5.5,class:'light',style:`animation-delay:-${(i*1.7)%7}s`},g);el('text',{x:x+10,y:y+5},g).textContent=n});
+/* share button: opens the phone's own share list, or copies the link where there isn't one */
+const LINK='https://sit108.netlify.app/';
+$('share').onclick=async()=>{
+ const n=now().n,text=n?`I'm on ${n}. Come and sit with me.`:'One minute today. Two tomorrow. Come and sit with me.',b=$('share'),say=t=>{b.textContent=t;setTimeout(()=>b.textContent='Send this to a friend',3000)};
+ if(navigator.share){try{await navigator.share({text,url:LINK});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text+' '+LINK);say('Copied. Now paste it')}catch(e){prompt('Copy this link',LINK)}
+};
+
 /* iPhones keep the Home Screen version's number separately, so suggest it before the first sit */
 const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 $('home').hidden=!iphone||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
