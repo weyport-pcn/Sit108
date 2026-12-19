@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sit108.netlify.app/">
 <meta property="og:title" content="Sit. One minute today. Two tomorrow.">
-<meta property="og:description" content="Sit down and do nothing. See how close you get to 108.">
+<meta property="og:description" content="Sit down and do nothing. On a busy day, even a minute keeps your place.">
 <meta property="og:image" content="https://sit108.netlify.app/sit-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -47,7 +47,9 @@ p{max-width:34em;text-wrap:pretty}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px 56px;align-items:center;padding-top:36px;padding-bottom:88px}
 .intro p{font-size:1.4rem;line-height:1.4;margin-top:24px;max-width:23em}
 
-.share{margin-top:20px;min-height:48px;padding:8px 22px 10px;font-size:1.25rem;font-weight:600;border:2px solid var(--pine);border-radius:99px}
+.hero .intro{align-self:end}.hero .mala{grid-column:2;grid-row:1/3}.actions{align-self:start;display:flex;flex-wrap:wrap;gap:12px}
+.inline{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.share{min-height:48px;padding:8px 22px 10px;font-size:1.25rem;font-weight:600;border:2px solid var(--pine);border-radius:99px}
 .share:hover{background:var(--pine);color:var(--mist)}
 .intro .first{font-size:1.1875rem;line-height:1.45;margin-top:20px;padding-top:16px;border-top:2px solid var(--pine)}
 .mala{position:relative;max-width:600px;width:100%;justify-self:center}
@@ -59,6 +61,35 @@ p{max-width:34em;text-wrap:pretty}
 .begin{background:var(--thread);color:#fff;font-size:1.4rem;font-weight:600;padding:10px 38px 12px;border-radius:99px;margin-top:16px}
 .begin:hover{background:#86171F}
 .on{margin-top:12px!important}
+
+.pick{min-height:44px;padding:4px 12px;font-size:1.1875rem;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.centre .begin{display:block;margin-left:auto;margin-right:auto}
+.chooser{border:0;margin:auto;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);padding:30px 24px 16px;background:var(--mist);color:var(--pine);text-align:center;border-radius:20px}
+.chooser::backdrop{background:rgba(10,29,26,.72)}
+.chooser h2{font-size:2rem}
+.step{display:flex;align-items:center;justify-content:space-between;margin:14px auto 12px;max-width:300px}
+.step p{line-height:1}.step span{display:block;font-size:6rem;font-weight:300;line-height:.95;letter-spacing:-.04em}.step small{font-size:1.2rem}
+.step button:disabled{opacity:.3}
+.step button{width:56px;height:56px;border:2px solid var(--pine);border-radius:50%;font-size:2rem;line-height:1}
+.quick{display:flex;justify-content:center;gap:8px}
+.quick button{min-width:52px;height:48px;padding:0 10px;border-radius:99px;border:2px solid var(--wood);color:var(--wood);font-size:1.25rem;font-weight:600}
+.quick [aria-pressed=true]{background:var(--wood);color:#fff}
+.effect{margin:18px auto 4px;min-height:3em;max-width:19em}
+.chooser .begin{display:block;margin:8px auto 4px}
+
+.guide{text-align:left;overflow:auto}
+.guide img{display:block;margin:0 auto 12px;border-radius:19px}
+.guide h2:focus{outline:0}
+.guide h2{text-align:center;font-size:1.8rem}
+.phones{display:flex;justify-content:center;gap:8px;margin:16px 0 18px}
+.phones button{min-height:44px;padding:2px 20px 4px;border:2px solid var(--pine);border-radius:99px;font-weight:600}
+.phones [aria-pressed=true]{background:var(--pine);color:var(--mist)}
+.guide ol{padding-left:1.5em}
+.guide li{padding-left:.3em;line-height:1.4}.guide li+li{margin-top:12px}
+.guide li svg{vertical-align:-.25em;margin:0 3px}
+.guide small{display:block;font-size:1.0625rem}
+.guide .carry,.guide .stuck{margin-top:16px;font-size:1.0625rem;line-height:1.4}
+.guide .pick{display:block;margin:8px auto 0}
 
 .rule{background:var(--mist)}
 .rule .wrap,.how .wrap,.world .wrap{padding-top:84px;padding-bottom:84px}
@@ -103,6 +134,7 @@ footer p{margin-top:18px;font-size:1.3rem}
 
 @media(max-width:820px){
  .hero{grid-template-columns:minmax(0,1fr);padding-top:24px;padding-bottom:64px}
+ .hero .mala{grid-column:1;grid-row:auto}.actions{flex-direction:column;align-items:center}
  .intro p{font-size:1.25rem;margin-top:14px}
  .begin{margin-top:10px;padding:8px 34px 10px}.on{margin-top:6px!important}.centre{padding:0 12%}.centre .unit{font-size:1.25rem}.map text{font-size:21px}.days{height:250px}
  .how .wrap,.talk{grid-template-columns:minmax(0,1fr)}
@@ -125,9 +157,8 @@ footer p{margin-top:18px;font-size:1.3rem}
 <section class="wrap hero">
  <div class="intro">
   <h1><span>One minute today.</span> <span>Two tomorrow.</span></h1>
-  <p>Sit down and do nothing. Sit every day and your number goes up by one. Miss a day and it comes down by one. See how close you get to 108.</p>
-  <button class="share" id="share">Send this to a friend</button>
-  <p class="first" id="first" hidden><strong>First time here?</strong> Turn your volume up so you can hear the bowl.<span id="home" hidden> Then tap Share and <strong>Add to Home Screen</strong>, and always sit from there. It keeps your number safer.</span></p>
+  <p>Sit down and do nothing. Sit for your number and it goes up by one. Short of time? Any sit at all keeps your place. Miss a day and it comes down by one. See how close you get to 108.</p>
+  <p class="first" id="first" hidden><strong>First time here?</strong> Turn your volume up so you can hear the bowl.<span id="home" hidden> Then <a class="inline" id="guide2" href="#home">put Sit on your Home Screen</a>, and always sit from there. It keeps your number safer.</span></p>
  </div>
  <div class="mala">
   <svg id="mala" viewBox="0 0 600 690" role="img" aria-label="A string of 108 beads"></svg>
@@ -137,13 +168,18 @@ footer p{margin-top:18px;font-size:1.3rem}
    <p class="unit" id="unit"></p>
    <button class="begin" id="begin">Sit</button>
    <p class="on" id="on"></p>
+   <button class="pick" id="pick">Choose my minutes</button>
   </div>
+ </div>
+ <div class="actions">
+  <button class="share" id="share">Send this to a friend</button>
+  <button class="share" id="guide" hidden>Put Sit on my Home Screen</button>
  </div>
 </section>
 
 <section class="rule"><div class="wrap">
  <h2>A bad week costs you a few beads</h2>
- <p>Colds happen, and so do late trains and small children. You step back one for each day you miss, then carry on from there. Tap any day to miss it or sit it.</p>
+ <p>Colds happen, and so do late trains and small children. You step back one for each day you miss, then carry on from there. On a busy day, even one minute keeps you where you are. Tap any day to miss it or sit it.</p>
  <div class="days" id="days"></div>
  <p class="key" id="key" aria-live="polite"></p>
 </div></section>
@@ -171,8 +207,39 @@ footer p{margin-top:18px;font-size:1.3rem}
 <footer><div class="wrap">
  <h2>Why 108?</h2>
  <p>A mala is a string of prayer beads, and it has 108 of them. People have been counting breaths and prayers on them for centuries.</p>
+ <p>Most of us will bounce around the twos and threes, and every one of those sits counts. Getting to 10 is extraordinary. Above 100 is monk level, where only the full sit keeps your place.</p>
  <p>It's free, for everyone. Come once a day, hear the bowl, sit, then get on with your day.</p>
 </div></footer>
+
+<dialog class="chooser" id="chooser" aria-labelledby="ch">
+ <h2 id="ch">How long have you got?</h2>
+ <div class="step"><button id="less" aria-label="One minute less">&minus;</button><p aria-live="polite"><span id="cn"></span><small id="cu"></small></p><button id="more" aria-label="One minute more">+</button></div>
+ <div class="quick" id="quick"></div>
+ <p class="effect" id="effect" aria-live="polite"></p>
+ <button class="begin" id="go">Sit</button>
+ <button class="pick" id="back">Back</button>
+</dialog>
+
+<dialog class="chooser guide" id="homeguide" aria-labelledby="hg">
+ <img src="apple-touch-icon.png" width="84" height="84" alt="The Sit icon, a singing bowl">
+ <h2 id="hg" tabindex="-1" autofocus>Put Sit on your Home Screen</h2>
+ <div class="phones"><button id="isI">iPhone</button><button id="isA">Android</button></div>
+ <ol id="stepsI">
+  <li>Tap Share <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="a square with an arrow pointing up"><path d="M7 9H3v15h16V9h-4M11 16V2M6.5 6L11 1.8 15.500 6"/></svg><small>If you can't see it, tap the three dots <svg width="24" height="8" viewBox="0 0 24 8" fill="currentColor" role="img" aria-label="three dots"><circle cx="4" cy="4" r="2.600"/><circle cx="12" cy="4" r="2.600"/><circle cx="20" cy="4" r="2.600"/></svg> first.</small></li>
+  <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+  <li>If you see <strong>Open as Web App</strong>, leave it switched on. Tap <strong>Add</strong>.</li>
+  <li>Open Sit from its new icon, and always sit from there.</li>
+ </ol>
+ <ol id="stepsA" hidden>
+  <li>Tap the three dots <svg width="8" height="24" viewBox="0 0 8 24" fill="currentColor" role="img" aria-label="three dots in a column"><circle cx="4" cy="4" r="2.600"/><circle cx="4" cy="12" r="2.600"/><circle cx="4" cy="20" r="2.600"/></svg> in the top corner.</li>
+  <li>Tap <strong>Add to Home screen</strong>.</li>
+  <li>Tap <strong>Add</strong> or <strong>Install</strong>.</li>
+  <li>Open Sit from its new icon.</li>
+ </ol>
+ <p class="carry" id="carry" hidden></p>
+ <p class="stuck">Stuck? Open <strong>sit108.netlify.app</strong> in <span id="brow">Safari</span> and try again.</p>
+ <button class="pick" id="hgback">Close</button>
+</dialog>
 
 <dialog class="practice" id="practice" aria-labelledby="ph">
  <div class="words" id="words"><h2 id="ph"></h2><p id="pp"></p><button class="solid" id="done"></button></div>
@@ -182,12 +249,13 @@ footer p{margin-top:18px;font-size:1.3rem}
 <script>
 const testing=()=>document.documentElement.classList.toggle('testing',location.hash==='#test');testing();addEventListener('hashchange',testing);
 (()=>{
-const $=i=>document.getElementById(i),KEY='sit108',MAX=108;
+const $=i=>document.getElementById(i),KEY='sit108',MAX=108,MONK=100;
 const day=(o=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+o);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 let store={n:0,last:0};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.n>=0&&s.last>=0)store=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-const now=()=>{const s=store,gap=s.last?day()-s.last:1;return{n:Math.max(0,s.n-Math.max(0,gap-1)),done:s.last===day()}};
+/* n = beads, last = the last day you sat at all, full = the last day you sat for your whole number */
+const now=()=>{const s=store,gap=s.last?day()-s.last:1;return{n:Math.max(0,s.n-Math.max(0,gap-1)),done:(s.full??s.last)===day(),sat:s.last===day()}};
 const unit=n=>n===1?'minute':'minutes';
 
 /* mala */
@@ -200,15 +268,16 @@ el('path',{d:'M300 580V612M300 612c-9 22-13 44-14 74M300 612c-5 24-6 46-6 77M300
 el('circle',{cx:300,cy:567,r:14,fill:'#74351F'},m);el('rect',{x:291,y:598,width:18,height:13,rx:3,fill:'#E3B04B'},m);
 
 function draw(){
- const{n,done}=now(),t=done?n:Math.min(MAX,n+1);
+ const{n,done,sat}=now(),t=done?n:Math.min(MAX,n+1);
  beads.forEach((b,i)=>{const k=i+1,next=!done&&k===t&&t>n;b.setAttribute('fill',k<=n?'#74351F':next?'#E3B04B':'#DCE7E1');b.setAttribute('stroke',k<=n?'#74351F':next?'#74351F':'#7C9A91')});
  m.setAttribute('aria-label','A string of 108 beads with '+n+' counted');
  $('num').textContent=t;
- $('begin').hidden=done;$('first').hidden=store.last>0||store.n>0;$('share').hidden=!$('first').hidden;
+ $('begin').hidden=done;$('first').hidden=store.last>0||store.n>0;
  if(done){$('top').textContent="You're on";$('unit').textContent=n===MAX?'All the way round.':'Done for today.';$('on').textContent=`Tomorrow, ${Math.min(MAX,n+1)} ${unit(Math.min(MAX,n+1))}.`}
- else{$('top').textContent='Today';$('unit').textContent=unit(t);$('on').textContent=n?`You're on ${n}`:'Your first bead'}
+ else{$('top').textContent=!n&&!sat?'Your first bead':sat?`Safe on ${n} today`:`You're on ${n}`;$('unit').textContent=unit(t)+' today';$('on').textContent=''}
+ $('on').hidden=!done;
 }
-document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;store={n,last:n?day(-1):0};save();draw();scrollTo({top:0})});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;store={n,last:n?day(-1):0,full:n?day(-1):0};save();draw();scrollTo({top:0})});
 
 /* The sound of a sit is one long track: bowl, silence, bowl. Phones keep playing it when the screen is off.
    BOWL is a short mp3 (24kHz mono, 32kbps, no bit reservoir) and HUSH is one 24ms frame of silence. */
@@ -230,30 +299,49 @@ function play(mins){
 }
 
 /* practice */
-const dlg=$('practice');let tick,fade,end,target,state='';
-const check=()=>{if(state==='on'&&(Date.now()>=end||player.currentTime>=target*60))finish()};
+const dlg=$('practice');let tick,fade,end,mins,base,gain,state='';
+const check=()=>{if(state==='on'&&(Date.now()>=end||player.currentTime>=mins*60))finish()};
 /* coming back to the page: finish a sit that is due, or redraw in case a new day has started */
 const wake=()=>{if(state==='on')check();else if(!document.hidden)draw()};
 document.addEventListener('visibilitychange',wake);addEventListener('pageshow',wake);addEventListener('focus',wake);player.addEventListener('timeupdate',check);player.addEventListener('ended',check);
 const clear=()=>{clearInterval(tick);clearTimeout(fade);dlg.classList.remove('dim')};
-$('begin').onclick=()=>{
- target=Math.min(MAX,now().n+1);state='on';
+function sit(m){
+ const{n,done}=now();mins=m;base=n;gain=!done&&m>=Math.min(MAX,n+1);state='on';
  $('ph').textContent='Sit';
- $('pp').textContent=`Put your phone down. The bowl will ring again after ${target} ${unit(target)}. It's fine to lock the screen.`;
+ $('pp').textContent=`Put your phone down. The bowl will ring again after ${mins} ${unit(mins)}. It's fine to lock the screen.`;
  $('done').hidden=true;$('acts').hidden=false;
- dlg.showModal();$('stop').focus({preventScroll:true});play(target);
- end=Date.now()+target*6e4;fade=setTimeout(()=>dlg.classList.add('dim'),7000);tick=setInterval(check,250)
-};
+ dlg.showModal();$('stop').focus({preventScroll:true});play(mins);
+ end=Date.now()+mins*6e4;fade=setTimeout(()=>dlg.classList.add('dim'),7000);tick=setInterval(check,250)
+}
+$('begin').onclick=()=>sit(Math.min(MAX,now().n+1));
 function finish(){
  if(state!=='on')return;state='end';clear();
  /* if the track was interrupted or held up, go straight to the closing bowl */
- if(player.currentTime<target*60-1){try{player.currentTime=target*60;player.play().catch(()=>{})}catch(e){}}
- store={n:target,last:day()};save();draw();
- const nx=Math.min(MAX,target+1);
- $('ph').textContent=`You're on ${target}`;
- $('pp').textContent=target===MAX?'All the way round. Tomorrow, 108 again.':`Tomorrow, ${nx} ${unit(nx)}. You can put your phone away now.`;
+ if(player.currentTime<mins*60-1){try{player.currentTime=mins*60;player.play().catch(()=>{})}catch(e){}}
+ const was=now().done,n=gain?Math.min(MAX,base+1):base,nx=Math.min(MAX,n+1);
+ /* above 100 a shorter sit leaves the record alone, so the day still costs a bead */
+ const monk=!gain&&!was&&n>MONK;
+ if(!monk)store={n,last:day(),full:gain?day():store.full??store.last};save();draw();
+ $('ph').textContent=gain||was?`You're on ${n}`:`Still on ${n}`;
+ $('pp').textContent=gain?(n===MAX?'All the way round. Tomorrow, 108 again.':`Tomorrow, ${nx} ${unit(nx)}. You can put your phone away now.`)
+  :was?`That was ${mins} more ${unit(mins)}. You can put your phone away now.`
+  :monk?`Above ${MONK}, only the full sit keeps your place. Sit for ${nx} before midnight to hold on to it.`
+  :`You sat today, so your place is safe. You can put your phone away now.`;
  $('done').hidden=false;$('done').textContent='Close';$('acts').hidden=true;$('done').focus();
 }
+/* choosing your own minutes */
+const ch=$('chooser');let pick=3;
+const quick=[1,3,5,10].map(q=>{const b=document.createElement('button');b.textContent=q;b.setAttribute('aria-label',q+' '+unit(q));b.onclick=()=>choose(q);$('quick').append(b);b.q=q;return b});
+function choose(m){
+ pick=Math.max(1,Math.min(MAX,m));const{n,done}=now(),t=Math.min(MAX,n+1);
+ $('cn').textContent=pick;$('cu').textContent=unit(pick);$('less').disabled=pick===1;$('more').disabled=pick===MAX;
+ quick.forEach(b=>b.setAttribute('aria-pressed',b.q===pick));
+ $('effect').textContent=done?`You've done today's number. This one is just for you.`:pick>=t?(n===MAX?'That keeps you on 108.':`That takes you to ${t}.`):n>MONK?`Above ${MONK}, only the full sit keeps your place. Today that's ${t}.`:`That keeps you on ${n}. Sit for ${t} to gain a bead.`;
+}
+$('pick').onclick=()=>{choose(pick);ch.showModal();$('go').focus({preventScroll:true})};
+$('less').onclick=()=>choose(pick-1);$('more').onclick=()=>choose(pick+1);
+$('back').onclick=()=>ch.close();
+$('go').onclick=()=>{ch.close();sit(pick)};
 const shut=()=>{state='';clear();dlg.close()};
 $('done').onclick=shut;
 $('stop').onclick=()=>{player.pause();shut()};
@@ -289,7 +377,22 @@ $('share').onclick=async()=>{
 
 /* iPhones keep the Home Screen version's number separately, so suggest it before the first sit */
 const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-$('home').hidden=!iphone||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const android=/Android/.test(navigator.userAgent),installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+$('home').hidden=$('guide').hidden=installed||!(iphone||android);
+/* The Home Screen version starts with an empty memory. While the guide is open the address carries your number,
+   so the new icon can pick it up the first time it opens. Only an installed copy with no number of its own reads it. */
+const carried=location.hash.match(/^#sit=(\d+)\.(\d+)\.(\d+)$/);
+if(installed&&carried&&!store.last){const[n,last,full]=carried.slice(1).map(Number);if(n<=MAX&&last<=day()&&full<=last){store={n,last,full};save()}}
+const hg=$('homeguide'),phone=a=>{$('stepsA').hidden=!a;$('stepsI').hidden=a;$('isA').setAttribute('aria-pressed',a);$('isI').setAttribute('aria-pressed',!a);$('brow').textContent=a?'Chrome':'Safari'};
+$('isA').onclick=()=>phone(true);$('isI').onclick=()=>phone(false);
+function guide(){
+ phone(android);const n=now().n;
+ $('carry').hidden=!store.last||android;$('carry').textContent=`Keep this open while you add it, and your number (${n}) should come with you.`;
+ history.replaceState(null,'',store.last?`#sit=${store.n}.${store.last}.${store.full??store.last}`:location.pathname);
+ hg.showModal();hg.scrollTop=0;
+}
+$('guide').onclick=$('guide2').onclick=e=>{e.preventDefault();guide()};$('hgback').onclick=()=>hg.close();hg.addEventListener('close',()=>history.replaceState(null,'',location.pathname));
+if(location.hash==='#home'&&!installed)guide();
 rule();draw();
 })();
 </script>
